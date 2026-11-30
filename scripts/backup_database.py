@@ -60,6 +60,7 @@ def validate_configuration() -> None:
             and db.username is not None
             and db.username.startswith("postgres.")
             and bool(db.password)
+            and db.netloc.count("@") == 1
             and db.path == "/postgres"
             and not db.fragment
             and not re.search(r"%(?![0-9a-fA-F]{2})", db_url)
@@ -96,8 +97,35 @@ def run_stage(stage: str, args: list[str], *, env: dict[str, str]) -> str:
     except OSError as error:
         raise BackupError(f"{stage} could not start; check the runner's container runtime") from error
     if result.returncode:
-        raise BackupError(f"{stage} failed (exit code {result.returncode})")
+        hint = safe_failure_hint(stage, result.stderr)
+        raise BackupError(f"{stage} failed (exit code {result.returncode}; {hint})")
     return result.stdout.strip()
+
+
+def safe_failure_hint(stage: str, stderr: str) -> str:
+    """Classify provider errors without copying hostnames, URLs, or secrets to logs."""
+    message = stderr.casefold()
+    if "password authentication failed" in message or "sasl authentication failed" in message:
+        return "database rejected the password or pooler username"
+    if "tenant or user not found" in message or "user not found" in message:
+        return "Session pooler user or project reference was not recognized"
+    if "could not translate host name" in message or "name or service not known" in message:
+        return "Session pooler hostname could not be resolved"
+    if "connection timed out" in message or "timeout expired" in message or "network is unreachable" in message:
+        return "Session pooler could not be reached; check network restrictions"
+    if "no pg_hba.conf entry" in message:
+        return "database connection was denied; check network restrictions and SSL settings"
+    if "connection refused" in message:
+        return "Session pooler refused the connection"
+    if "invalid uri" in message or "invalid connection option" in message:
+        return "database connection URI is malformed"
+    if "permission denied" in message:
+        return "database role lacks permission for this operation"
+    if "cannot connect to the docker daemon" in message or "pull access denied" in message:
+        return "container runtime or image is unavailable"
+    if stage == "PostgreSQL version check":
+        return "check the Session pooler URL, encoded password, and Supabase network restrictions"
+    return "check credentials, permissions, and service availability"
 
 
 def postgres_command(script: str, backup_dir: Path) -> list[str]:

@@ -33,6 +33,8 @@ The dump intentionally selects only `public`, `auth`, and `storage`. It does **n
 3. Confirm the object is in the private `moodflip-db-backups` bucket under `database/YYYY/MM/DD/`. Do not enable public bucket access.
 4. Rehearse recovery in a **disposable, non-production PostgreSQL 17 environment** with the required Supabase extensions and platform schemas. Never point a restore command at production.
 
+If the first run stops at **PostgreSQL version check**, no dump or R2 upload occurred. The job now reports a safe error category without showing the connection string. Recheck the `SUPABASE_DB_URL` secret against the Supabase **Connect → Session pooler** URI, its `postgres.<project-ref>` user, the current database password with reserved characters percent-encoded, and any Supabase network restrictions. Replace the GitHub secret if needed; do not paste it into workflow logs or support messages.
+
 With a local AWS CLI configured using R2 credentials, download and inspect a selected archive (replace the example object key):
 
 ```bash

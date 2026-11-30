@@ -40,6 +40,9 @@ class BackupChecks(unittest.TestCase):
             os.environ["SUPABASE_DB_URL"] = VALID_ENV["SUPABASE_DB_URL"] + "?sslmode=disable"
             with self.assertRaises(backup.BackupError):
                 backup.validate_configuration()
+            os.environ["SUPABASE_DB_URL"] = VALID_ENV["SUPABASE_DB_URL"].replace("%40", "@")
+            with self.assertRaises(backup.BackupError):
+                backup.validate_configuration()
 
     def test_archive_gate_requires_all_application_and_auth_data(self):
         lines = self.archive_listing().splitlines()
@@ -110,11 +113,22 @@ class BackupChecks(unittest.TestCase):
         self.assertNotIn("secret-token", output.getvalue())
 
     def test_stage_failure_does_not_print_command_or_stderr(self):
-        result = subprocess.CompletedProcess(["secret-command"], 1, "", "secret-db-url")
+        result = subprocess.CompletedProcess(
+            ["secret-command"], 2, "",
+            'psql: connection to "private-host" failed: FATAL: password authentication failed for user "private-user"',
+        )
         with mock.patch.object(backup.subprocess, "run", return_value=result):
             with self.assertRaises(backup.BackupError) as caught:
-                backup.run_stage("export", ["secret-command"], env={})
+                backup.run_stage("PostgreSQL version check", ["secret-command"], env={})
         self.assertNotIn("secret", str(caught.exception))
+        self.assertNotIn("private-host", str(caught.exception))
+        self.assertNotIn("private-user", str(caught.exception))
+        self.assertIn("database rejected the password", str(caught.exception))
+
+    def test_unknown_connection_error_uses_safe_generic_hint(self):
+        hint = backup.safe_failure_hint("PostgreSQL version check", "sensitive unknown error from secret host")
+        self.assertIn("Session pooler URL", hint)
+        self.assertNotIn("secret", hint)
 
 
 if __name__ == "__main__":
