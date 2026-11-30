@@ -5,8 +5,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-  title: 'MoodFlip | Self-Help Tool',
+  title: 'About MoodFlip | Self-Help Tool',
   description: 'MoodFlip helps you notice your current mood, understand the feeling behind it, and make one step towards feeling better.',
+  alternates: { canonical: 'https://moodflip.coach/about' },
 };
 
 export default function AboutPage() {

@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 export const metadata = {
   title: 'Refund & Cancellation Policy | MoodFlip',
   description: 'MoodFlip 30-Day 100% money-back guarantee and refund request details.',
+  alternates: { canonical: 'https://moodflip.coach/refund' },
 };
 
 export default function RefundPage() {

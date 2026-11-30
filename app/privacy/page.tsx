@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 export const metadata = {
   title: 'Terms & Privacy Policy | MoodFlip',
   description: 'MoodFlip respects your privacy. This Terms & Privacy Policy explains what information we may collect and how it is used.',
+  alternates: { canonical: 'https://moodflip.coach/privacy' },
 };
 
 export default function PrivacyPage() {

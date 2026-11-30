@@ -1749,7 +1749,7 @@ export function generate7DayReportPDF(customData?: Partial<SevenDayReportData>):
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(164, 155, 168);
-    doc.text('MoodFlip™ Self-Help Tool  •  https://www.moodflip.coach', margin, pageHeight - 32);
+    doc.text('MoodFlip™ Self-Help Tool  •  https://moodflip.coach', margin, pageHeight - 32);
     doc.text(`Confidential • Created for ${esc(data.fullName)}`, pageWidth - margin, pageHeight - 32, { align: 'right' });
   });
 
@@ -1854,7 +1854,7 @@ function generatePurchased7DayReportPDF(data: SevenDayReportData): jsPDF {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(164, 155, 168);
-    doc.text(`MoodFlip Self-Help Tool | https://www.moodflip.coach`, margin, height - 32);
+    doc.text(`MoodFlip Self-Help Tool | https://moodflip.coach`, margin, height - 32);
     doc.text(`${page} / ${pages}`, width - margin, 42, { align: 'right' });
   }
   return doc;
