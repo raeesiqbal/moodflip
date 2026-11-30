@@ -130,6 +130,24 @@ class BackupChecks(unittest.TestCase):
         self.assertIn("Session pooler URL", hint)
         self.assertNotIn("secret", hint)
 
+    def test_r2_commands_use_runner_aws_cli_and_keep_credentials_out_of_arguments(self):
+        with mock.patch.dict(os.environ, VALID_ENV, clear=True):
+            upload = backup.aws_command("s3", "cp", "/tmp/report.dump", "s3://moodflip-db-backups/test.dump")
+            verify = backup.aws_command("s3api", "head-object", "--bucket", backup.BUCKET)
+        self.assertEqual(upload[0], "aws")
+        self.assertIn("s3", upload)
+        self.assertIn("head-object", verify)
+        self.assertNotIn(VALID_ENV["R2_ACCESS_KEY_ID"], " ".join(upload + verify))
+        self.assertNotIn(VALID_ENV["R2_SECRET_ACCESS_KEY"], " ".join(upload + verify))
+
+    def test_r2_error_classification_does_not_reveal_provider_output(self):
+        result = subprocess.CompletedProcess(["aws"], 255, "", "AccessDenied at https://private-endpoint")
+        with mock.patch.object(backup.subprocess, "run", return_value=result):
+            with self.assertRaises(backup.BackupError) as caught:
+                backup.run_stage("R2 upload", ["aws"], env={})
+        self.assertIn("bucket-scoped token permissions", str(caught.exception))
+        self.assertNotIn("private-endpoint", str(caught.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

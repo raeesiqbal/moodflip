@@ -20,7 +20,6 @@ from pathlib import Path
 
 BUCKET = "moodflip-db-backups"
 POSTGRES_IMAGE = "postgres:17"
-AWS_IMAGE = "amazon/aws-cli:2"
 REQUIRED_TABLES = (
     ("public", "profiles"),
     ("public", "checkins"),
@@ -95,16 +94,28 @@ def run_stage(stage: str, args: list[str], *, env: dict[str, str]) -> str:
     try:
         result = subprocess.run(args, env=env, text=True, capture_output=True, check=False)
     except OSError as error:
-        raise BackupError(f"{stage} could not start; check the runner's container runtime") from error
+        raise BackupError(f"{stage} could not start; check that its command is available on the runner") from error
     if result.returncode:
-        hint = safe_failure_hint(stage, result.stderr)
+        hint = safe_failure_hint(stage, result.stderr, result.returncode)
         raise BackupError(f"{stage} failed (exit code {result.returncode}; {hint})")
     return result.stdout.strip()
 
 
-def safe_failure_hint(stage: str, stderr: str) -> str:
+def safe_failure_hint(stage: str, stderr: str, exit_code: int | None = None) -> str:
     """Classify provider errors without copying hostnames, URLs, or secrets to logs."""
     message = stderr.casefold()
+    if exit_code == 125 and stage.startswith("PostgreSQL"):
+        return "PostgreSQL client container could not start"
+    if stage.startswith("R2"):
+        if "accessdenied" in message or "forbidden" in message:
+            return "R2 denied access; check the bucket-scoped token permissions"
+        if "invalidaccesskeyid" in message or "signaturedoesnotmatch" in message:
+            return "R2 rejected the access key or signature"
+        if "nosuchbucket" in message:
+            return "R2 backup bucket was not found"
+        if "could not connect to the endpoint url" in message or "connection timed out" in message:
+            return "R2 endpoint could not be reached"
+        return "check the R2 endpoint, credentials, bucket permissions, and service availability"
     if "password authentication failed" in message or "sasl authentication failed" in message:
         return "database rejected the password or pooler username"
     if "tenant or user not found" in message or "user not found" in message:
@@ -138,16 +149,10 @@ def postgres_command(script: str, backup_dir: Path) -> list[str]:
     ]
 
 
-def aws_command(script: str, backup_dir: Path) -> list[str]:
-    return [
-        "docker", "run", "--rm", "--user", f"{os.getuid()}:{os.getgid()}",
-        "--mount", f"type=bind,source={backup_dir},target=/backup,readonly",
-        "--env", "AWS_ACCESS_KEY_ID", "--env", "AWS_SECRET_ACCESS_KEY",
-        "--env", "AWS_DEFAULT_REGION", "--env", "AWS_EC2_METADATA_DISABLED",
-        "--env", "R2_ENDPOINT_URL", "--env", "BACKUP_FILENAME",
-        "--env", "OBJECT_KEY", "--env", "HOME", "--entrypoint", "/bin/sh",
-        AWS_IMAGE, "-c", script,
-    ]
+def aws_command(*args: str) -> list[str]:
+    # Ubuntu GitHub-hosted runners include AWS CLI v2. Keep R2 uploads out of a
+    # second Docker image; Docker exit 125 otherwise masks the actual R2 error.
+    return ["aws", "--no-cli-pager", "--endpoint-url", required_environment("R2_ENDPOINT_URL"), *args]
 
 
 def verify_archive_listing(listing: str) -> None:
@@ -183,8 +188,8 @@ def main() -> None:
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
     filename = f"moodflip-{stamp}.dump"
     object_key = f"database/{now:%Y/%m/%d}/{filename}"
-    container_env = os.environ.copy()
-    container_env.update({
+    command_env = os.environ.copy()
+    command_env.update({
         "PGSSLMODE": "require",
         "AWS_ACCESS_KEY_ID": required_environment("R2_ACCESS_KEY_ID"),
         "AWS_SECRET_ACCESS_KEY": required_environment("R2_SECRET_ACCESS_KEY"),
@@ -192,7 +197,6 @@ def main() -> None:
         "AWS_EC2_METADATA_DISABLED": "true",
         "BACKUP_FILENAME": filename,
         "OBJECT_KEY": object_key,
-        "HOME": "/tmp",
     })
 
     with tempfile.TemporaryDirectory(prefix="moodflip-db-backup-", dir=os.environ.get("RUNNER_TEMP")) as temp:
@@ -202,7 +206,7 @@ def main() -> None:
         version = run_stage(
             "PostgreSQL version check",
             postgres_command('psql "$SUPABASE_DB_URL" --no-psqlrc --tuples-only --no-align --command="SHOW server_version_num"', backup_dir),
-            env=container_env,
+            env=command_env,
         )
         if not version.isdigit() or int(version) // 10000 != 17:
             raise BackupError("Supabase PostgreSQL major version is no longer 17; update the pg_dump image")
@@ -215,7 +219,7 @@ def main() -> None:
                 '--file="/backup/$BACKUP_FILENAME"',
                 backup_dir,
             ),
-            env=container_env,
+            env=command_env,
         )
         if not dump_path.is_file() or dump_path.stat().st_size == 0:
             raise BackupError("PostgreSQL export produced no archive")
@@ -225,28 +229,22 @@ def main() -> None:
         listing = run_stage(
             "pg_restore archive inspection",
             postgres_command('pg_restore --list "/backup/$BACKUP_FILENAME"', backup_dir),
-            env=container_env,
+            env=command_env,
         )
         verify_archive_listing(listing)
-        print(f"PostgreSQL archive validated: {local_size} bytes; application and managed schema entries present.")
+        print(f"PostgreSQL archive validated: {local_size} bytes; application and managed schema entries present.", flush=True)
 
         run_stage(
             "R2 upload",
-            aws_command(
-                f'aws --endpoint-url "$R2_ENDPOINT_URL" s3 cp "/backup/$BACKUP_FILENAME" '
-                f'"s3://{BUCKET}/$OBJECT_KEY" --only-show-errors --no-progress',
-                backup_dir,
-            ),
-            env=container_env,
+            aws_command("s3", "cp", str(dump_path), f"s3://{BUCKET}/{object_key}",
+                        "--only-show-errors", "--no-progress"),
+            env=command_env,
         )
         remote_size_text = run_stage(
             "R2 object verification",
-            aws_command(
-                f'aws --endpoint-url "$R2_ENDPOINT_URL" s3api head-object '
-                f'--bucket {BUCKET} --key "$OBJECT_KEY" --query ContentLength --output text',
-                backup_dir,
-            ),
-            env=container_env,
+            aws_command("s3api", "head-object", "--bucket", BUCKET, "--key", object_key,
+                        "--query", "ContentLength", "--output", "text"),
+            env=command_env,
         )
         if not remote_size_text.isdigit() or int(remote_size_text) != local_size:
             raise BackupError("R2 object size does not match the local archive")
