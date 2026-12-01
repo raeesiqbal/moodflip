@@ -2,8 +2,8 @@ name: Supabase database backup
 
 on:
   schedule:
-    # Implementation default: daily at 02:00 UTC.
-    - cron: '0 2 * * *'
+    # Daily at 02:17 UTC (07:17 Pakistan time), matching Healthchecks.io.
+    - cron: '17 2 * * *'
   workflow_dispatch:
 
 permissions:

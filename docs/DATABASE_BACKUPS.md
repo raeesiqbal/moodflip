@@ -1,6 +1,6 @@
 # MoodFlip database backups
 
-The [GitHub Actions workflow](../.github/workflows/database-backup.yml) runs at **02:00 UTC every day** (the implementation default) and can also be started with **Actions → Supabase database backup → Run workflow** on the default branch. It runs on a GitHub-hosted runner, independently of MoodFlip's website and Cloudflare Worker. Runs do not overlap. It does not delete or age out existing R2 objects.
+The [GitHub Actions workflow](../.github/workflows/database-backup.yml) runs at **02:17 UTC every day** (**07:17 Pakistan time**), matching the Healthchecks.io schedule, and can also be started with **Actions → Supabase database backup → Run workflow** on the default branch. It runs on a GitHub-hosted runner, independently of MoodFlip's website and Cloudflare Worker. Runs do not overlap. It does not delete or age out existing R2 objects.
 
 ## GitHub Actions secrets
 
