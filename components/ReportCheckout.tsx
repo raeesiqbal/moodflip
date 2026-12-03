@@ -1,5 +1,6 @@
 'use client';
 
+import { browserMoodLiftTimezone, MOOD_LIFT_TIMEZONE_HEADER } from '@/lib/mood-lift-calendar';
 import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { redirectToAirwallex } from '@/lib/payments/checkout-client';
@@ -100,7 +101,7 @@ export default function ReportCheckout({ eligible }: { eligible: boolean }) {
 
       const response = await fetch('/api/payments/checkout', {
         method: 'POST',
-        headers: {
+        headers: { [MOOD_LIFT_TIMEZONE_HEADER]: browserMoodLiftTimezone(),
           Authorization: `Bearer ${session.access_token}`,
           'Content-Type': 'application/json',
         },
@@ -226,11 +227,23 @@ export default function ReportCheckout({ eligible }: { eligible: boolean }) {
             ? 'Your previous checkout was not completed. You can continue securely with the same order.'
             : previousPayment?.canRestart ? 'Your previous checkout is no longer active. You can start a new secure checkout.'
             : 'Your earlier payment is still being checked. Please wait before starting another checkout.'}</p>
-          {(previousPayment?.canResume || previousPayment?.canRestart) && previousPayment.currency && (
-            <button type="button" disabled={submitting} onClick={() => void startPayment(previousPayment.currency)}
+          {(previousPayment?.canResume || previousPayment?.canRestart) && (
+            <div>
+              <label className="mt-3 block">
+                Currency
+                <select value={currency} disabled={submitting}
+                  onChange={(event) => setCurrency(event.target.value as ReportCurrency)}
+                  className="ml-2 rounded-lg border border-[#DAD0E3] px-2 py-1">
+                  {pricing?.prices.map((price) => (
+                    <option key={price.currency} value={price.currency}>{price.displayPrice} ({price.currency})</option>
+                  ))}
+                </select>
+              </label>
+            <button type="button" disabled={submitting || !selectedPrice} onClick={() => void startPayment()}
               className="mt-4 rounded-full bg-gradient-to-r from-[#7464AC] to-[#4F438B] px-7 py-3 text-white disabled:opacity-60">
               {submitting ? 'Opening secure checkout…' : previousPayment.canResume ? 'Resume checkout' : 'Start new checkout'}
             </button>
+            </div>
           )}
           {previousPayment?.orderNumber && <a className="mt-3 block underline" href={`/checkout/result?order=${encodeURIComponent(previousPayment.orderNumber)}`}>Check payment status</a>}
         </div>

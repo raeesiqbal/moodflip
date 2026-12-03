@@ -1,5 +1,6 @@
 "use client";
 
+import { browserMoodLiftTimezone, MOOD_LIFT_TIMEZONE_HEADER, moodLiftDate } from '@/lib/mood-lift-calendar';
 import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "@/lib/supabase";
 import { notify } from "@/lib/toast";
@@ -530,32 +531,25 @@ export default function HeroSectionExact({
     };
   }, [saveModalMessage]);
 
-  // Keep an open tab aligned with the server's UTC calendar-day boundary.
-  // The save handler also recalculates the date at click time as a fallback
-  // for browsers that throttle timers while a tab or device is inactive.
+  const calendarTimezone = useRef<string | null>(null);
+
   useEffect(() => {
-    let rolloverTimer: ReturnType<typeof setTimeout>;
-
-    const scheduleNextUtcDay = () => {
-      const now = new Date();
-      const nextUtcMidnight = Date.UTC(
-        now.getUTCFullYear(),
-        now.getUTCMonth(),
-        now.getUTCDate() + 1,
-      );
-
-      rolloverTimer = setTimeout(() => {
-        const today = new Date().toISOString().split("T")[0];
-        const dailyData = JSON.parse(localStorage.getItem("moodflip_daily_checkins") || "{}");
-        setDailyCheckInCount(Number(dailyData[today]) || 0);
-        setIsSavedForCurrentFlip(false);
-        setSaveModalMessage("");
-        scheduleNextUtcDay();
-      }, Math.max(nextUtcMidnight - Date.now() + 100, 100));
+    let previousDate = moodLiftDate(calendarTimezone.current || browserMoodLiftTimezone());
+    const checkRollover = () => {
+      const date = moodLiftDate(calendarTimezone.current || browserMoodLiftTimezone());
+      if (date === previousDate) return;
+      previousDate = date;
+      const dailyData = JSON.parse(localStorage.getItem("moodflip_daily_checkins") || "{}");
+      setDailyCheckInCount(Number(dailyData[date]) || 0);
+      setIsSavedForCurrentFlip(false);
+      setSaveModalMessage("");
     };
-
-    scheduleNextUtcDay();
-    return () => clearTimeout(rolloverTimer);
+    const timer = setInterval(checkRollover, 30_000);
+    window.addEventListener("focus", checkRollover);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", checkRollover);
+    };
   }, []);
 
   // Synchronize today's saved count and history from the database whenever the
@@ -572,7 +566,7 @@ export default function HeroSectionExact({
 
       try {
         const response = await fetch("/api/user/activity", {
-          headers: { Authorization: `Bearer ${accessToken}` },
+          headers: { Authorization: `Bearer ${accessToken}`, [MOOD_LIFT_TIMEZONE_HEADER]: browserMoodLiftTimezone() },
           cache: "no-store",
         });
         const result = await response.json();
@@ -581,7 +575,8 @@ export default function HeroSectionExact({
         }
 
         if (!active) return;
-        const today = new Date().toISOString().split("T")[0];
+        calendarTimezone.current = result.reportProgress.timezone;
+        const today = result.reportProgress.date;
         const databaseDailyCount = Number(result.reportProgress.dailyCount) || 0;
         const dailyData = JSON.parse(localStorage.getItem("moodflip_daily_checkins") || "{}");
         dailyData[today] = databaseDailyCount;
@@ -823,7 +818,6 @@ export default function HeroSectionExact({
     }
 
     // ── Spec v4: Enforce max 3 saved check-ins per calendar day ──
-    const today = new Date().toISOString().split("T")[0];
     const dailyData = JSON.parse(localStorage.getItem("moodflip_daily_checkins") || "{}");
 
     setIsSaving(true);
@@ -831,7 +825,7 @@ export default function HeroSectionExact({
     try {
       const response = await fetch("/api/user/activity", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}`, [MOOD_LIFT_TIMEZONE_HEADER]: browserMoodLiftTimezone() },
         body: JSON.stringify({
           checkin: {
             mood: selectedMood,
@@ -843,6 +837,8 @@ export default function HeroSectionExact({
         })
       });
       const result = await response.json();
+      if (result.reportProgress?.timezone) calendarTimezone.current = result.reportProgress.timezone;
+      const today = result.reportProgress?.date || moodLiftDate(calendarTimezone.current || browserMoodLiftTimezone());
 
       // The server remains authoritative in case this browser's saved count is
       // stale (for example, when Mood Lifts were saved on another device).
@@ -897,7 +893,7 @@ export default function HeroSectionExact({
         progressNote = "Your 7-Day MoodFlip Report is ready.\n\nDownload your personalised report with your saved moods, positive moods, 60-second actions, and mood pattern summary.";
       } else if (result.showDailyReminder && qualifyingDays < 6) {
         // The specification leaves the trigger open. Show this only after a
-        // successful save. The backend claims it once per user and UTC day.
+        // successful save. The backend claims it once per user and calendar day.
         setDay2Reminder("You're building your 7-Day MoodFlip Report. Save up to 3 Mood Lifts per day. Your personalised report will be available after 7 qualifying days at the fixed price shown for your selected currency.");
       }
 

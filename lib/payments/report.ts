@@ -59,17 +59,17 @@ async function findExistingReport(
 export async function getOrCreateEligibleSevenDayReport(
   admin: SupabaseAdmin,
   userId: string,
+  calendarDate: string,
 ): Promise<ReportRow> {
-  const todayUtc = new Date().toISOString().slice(0, 10);
   const { data: progress, error: progressError } = await admin.rpc('get_mood_lift_progress', {
     p_user_id: userId,
-    p_saved_at: todayUtc,
+    p_saved_at: calendarDate,
   });
   if (progressError) throw progressError;
   if (!(progress as ProgressResult | null)?.report_eligible) {
     throw new ReportCheckoutError(
       'The existing Mood Lift progress RPC says this account is not eligible.',
-      'Save at least one Mood Lift on seven different UTC calendar days before purchasing the report.',
+      'Save at least one Mood Lift on seven different calendar days before purchasing the report.',
       403,
     );
   }

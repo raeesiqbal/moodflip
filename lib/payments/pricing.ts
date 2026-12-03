@@ -17,6 +17,14 @@ export const REPORT_CURRENCIES = [
 
 export type ReportCurrency = (typeof REPORT_CURRENCIES)[number];
 
+// Keep legacy currencies readable for existing orders and revenue reporting.
+export const CHECKOUT_CURRENCIES = ['USD', 'AUD', 'GBP', 'EUR'] as const;
+export type CheckoutCurrency = (typeof CHECKOUT_CURRENCIES)[number];
+
+export function isCheckoutCurrency(value: unknown): value is CheckoutCurrency {
+  return CHECKOUT_CURRENCIES.some((currency) => currency === value);
+}
+
 export type ReportPrice = Readonly<{
   currency: ReportCurrency;
   amountMinor: number;
@@ -27,8 +35,8 @@ export type ReportPrice = Readonly<{
 export const SEVEN_DAY_REPORT_PRICES: Readonly<Record<ReportCurrency, ReportPrice>> = Object.freeze({
   AUD: { currency: 'AUD', amountMinor: 999, decimalPlaces: 2, displayPrice: 'A$9.99' },
   USD: { currency: 'USD', amountMinor: 700, decimalPlaces: 2, displayPrice: 'US$7.00' },
-  EUR: { currency: 'EUR', amountMinor: 600, decimalPlaces: 2, displayPrice: '€6.00' },
-  GBP: { currency: 'GBP', amountMinor: 599, decimalPlaces: 2, displayPrice: '£5.99' },
+  EUR: { currency: 'EUR', amountMinor: 649, decimalPlaces: 2, displayPrice: '€6.49' },
+  GBP: { currency: 'GBP', amountMinor: 549, decimalPlaces: 2, displayPrice: '£5.49' },
   CAD: { currency: 'CAD', amountMinor: 999, decimalPlaces: 2, displayPrice: 'C$9.99' },
   NZD: { currency: 'NZD', amountMinor: 1199, decimalPlaces: 2, displayPrice: 'NZ$11.99' },
   CHF: { currency: 'CHF', amountMinor: 599, decimalPlaces: 2, displayPrice: 'CHF 5.99' },

@@ -24,15 +24,20 @@ export default {
     const request = new Request(new URL('/api/payments/recover', env.APP_URL), {
       headers: { Authorization: `Bearer ${env.CRON_SECRET}` },
     });
-    const response = await nextWorker.fetch(request, env, context);
-    if (!response.ok) {
-      throw new Error(`Payment recovery returned HTTP ${response.status}.`);
-    }
     const deliveryRequest = new Request(new URL('/api/reports/deliver-pending', env.APP_URL), {
       method: 'POST', headers: { Authorization: `Bearer ${env.CRON_SECRET}` },
     });
-    const deliveryResponse = await nextWorker.fetch(deliveryRequest, env, context);
-    if (!deliveryResponse.ok) throw new Error(`Report delivery returned HTTP ${deliveryResponse.status}.`);
+    const jobs = [
+      { name: 'Payment recovery', request },
+      { name: 'Report delivery', request: deliveryRequest },
+    ];
+    const results = await Promise.allSettled(jobs.map(async (job) => {
+      const response = await nextWorker.fetch(job.request, env, context);
+      if (!response.ok) throw new Error(`${job.name} returned HTTP ${response.status}.`);
+    }));
+    const failures = results.flatMap((result, index) => result.status === 'rejected'
+      ? [result.reason instanceof Error ? result.reason : new Error(`${jobs[index].name} failed.`)]
+      : []);
+    if (failures.length) throw new AggregateError(failures, failures.map((error) => error.message).join(' '));
   },
 };
- 

@@ -4,20 +4,7 @@ const DIRECT_CURRENCY_BY_COUNTRY: Readonly<Record<string, ReportCurrency>> = Obj
   AU: 'AUD',
   US: 'USD',
   GB: 'GBP',
-  CA: 'CAD',
-  NZ: 'NZD',
-  CH: 'CHF',
-  SG: 'SGD',
-  HK: 'HKD',
-  JP: 'JPY',
-  TH: 'THB',
 });
-
-// Bulgaria joined the euro area on 1 January 2026, bringing the total to 21.
-const EUROZONE_COUNTRIES = new Set([
-  'AT', 'BE', 'BG', 'HR', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE',
-  'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PT', 'SK', 'SI', 'ES',
-]);
 
 const CLOUDFLARE_SPECIAL_COUNTRY_CODES = new Set(['XX', 'T1']);
 
@@ -40,7 +27,6 @@ export function normalizeCountryCode(value: unknown): string | null {
 export function currencyForCountry(countryCode: unknown): ReportCurrency {
   const normalized = normalizeCountryCode(countryCode);
   if (!normalized) return 'EUR';
-  if (EUROZONE_COUNTRIES.has(normalized)) return 'EUR';
   return DIRECT_CURRENCY_BY_COUNTRY[normalized] || 'EUR';
 }
 

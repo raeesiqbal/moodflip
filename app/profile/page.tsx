@@ -673,7 +673,7 @@ function My7DayReportTab() {
 
         {!errorMessage && <div className={loading ? 'hidden' : undefined}><ReportCheckout eligible={Boolean(progress?.eligible)} /></div>}
         <p className="mt-4 text-xs text-gray-400">
-          Progress is based on saved UTC calendar days. Up to three Mood Lifts may be saved per day.
+          Progress is based on saved calendar days. Up to three Mood Lifts may be saved per day.
         </p>
       </div>
     </section>

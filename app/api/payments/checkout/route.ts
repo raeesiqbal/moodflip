@@ -12,7 +12,7 @@ import {
 import { resolveCountryPricing } from '@/lib/payments/country';
 import {
   getSevenDayReportPrice,
-  isReportCurrency,
+  isCheckoutCurrency,
   minorUnitsToMajor,
   type ReportCurrency,
 } from '@/lib/payments/pricing';
@@ -25,6 +25,8 @@ import type { CheckoutErrorResponse, CheckoutSuccessResponse } from '@/lib/payme
 export const dynamic = 'force-dynamic';
 
 const PRODUCT_NAME = '7-Day MoodFlip Report';
+import { getMoodLiftCalendar } from '@/lib/server-mood-lift-calendar';
+
 const RECOVERABLE_INTENT_STATUS = 'REQUIRES_PAYMENT_METHOD';
 
 type PurchaseRow = {
@@ -264,7 +266,10 @@ async function prepareExistingPurchase(
   const intent = await createOrRecoverProviderIntent(purchase, user);
   const details = assertCompletePurchase(purchase);
 
-  if (details.currency !== requestedCurrency) {
+  const currentPrice = getSevenDayReportPrice(requestedCurrency);
+  if (details.currency !== requestedCurrency ||
+      details.amountMinor !== currentPrice.amountMinor ||
+      details.decimalPlaces !== currentPrice.decimalPlaces) {
     await cancelSafely(purchase, intent);
     return null;
   }
@@ -375,7 +380,7 @@ export async function POST(request: Request) {
       reportType?: unknown;
     } | null;
     const requestedCurrency = body?.currency;
-    if (!isReportCurrency(requestedCurrency)) {
+    if (!isCheckoutCurrency(requestedCurrency)) {
       return errorResponse('Choose one of the supported checkout currencies.', 400);
     }
     if (body?.reportType !== undefined && body.reportType !== '7_day') {
@@ -383,7 +388,8 @@ export async function POST(request: Request) {
     }
 
     const admin = getSupabaseAdmin();
-    const report = await getOrCreateEligibleSevenDayReport(admin, user.id);
+    const calendar = await getMoodLiftCalendar(admin, user.id, request);
+    const report = await getOrCreateEligibleSevenDayReport(admin, user.id, calendar.date);
     if (body?.reportId !== undefined && body.reportId !== report.id) {
       return errorResponse('The requested report does not belong to this checkout.', 403);
     }

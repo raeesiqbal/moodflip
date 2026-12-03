@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase';
 
+import { getMoodLiftCalendar } from '@/lib/server-mood-lift-calendar';
+
 const MAX_FIELD_LENGTH = 2_000;
 
 type CheckinRow = {
@@ -21,13 +23,14 @@ type DatabaseProgress = {
   report_eligible: boolean;
 };
 
-function toReportProgress(progress: DatabaseProgress) {
+function toReportProgress(progress: DatabaseProgress, timezone: string, date: string) {
   return {
     dailyCount: Number(progress.daily_count) || 0,
     qualifyingDays: Number(progress.qualifying_days) || 0,
     totalCount: Number(progress.total_count) || 0,
     eligible: Boolean(progress.report_eligible),
-    timezone: 'UTC',
+    timezone,
+    date,
   };
 }
 
@@ -75,7 +78,7 @@ export async function GET(request: Request) {
     }
 
     const { admin, user } = authenticated;
-    const today = new Date().toISOString().slice(0, 10);
+    const { date: today, timezone } = await getMoodLiftCalendar(admin, user.id, request);
     const [{ data, error }, { data: progress, error: progressError }] = await Promise.all([
       admin.from('checkins')
         .select('id,mood,feeling,target_mood,action_title,action_desc,saved_at,created_at')
@@ -91,7 +94,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       success: true,
       checkins: ((data || []) as CheckinRow[]).map(toMoodLift),
-      reportProgress: toReportProgress(progress as DatabaseProgress),
+      reportProgress: toReportProgress(progress as DatabaseProgress, timezone, today),
     });
   } catch (error) {
     console.error('[activity] Failed to load:', error);
@@ -125,7 +128,7 @@ export async function POST(request: Request) {
     // The server owns the calendar date used for enforcement; a client cannot
     // bypass the daily limit by submitting a different saved_at value. The RPC
     // locks this user's date, checks the count, and inserts in one transaction.
-    const today = new Date().toISOString().slice(0, 10);
+    const { date: today, timezone } = await getMoodLiftCalendar(admin, user.id, request);
     const { data: atomicResult, error: saveError } = await admin.rpc('save_mood_lift_atomic', {
       p_user_id: user.id,
       p_email: user.email,
@@ -153,7 +156,7 @@ export async function POST(request: Request) {
         {
           error: 'You have already saved today’s 3 Mood Lifts.',
           dailyCount: saveResult.daily_count,
-          reportProgress: toReportProgress(saveResult),
+          reportProgress: toReportProgress(saveResult, timezone, today),
         },
         { status: 409 },
       );
@@ -175,7 +178,7 @@ export async function POST(request: Request) {
       success: true,
       checkin: toMoodLift(saveResult.checkin),
       dailyCount,
-      reportProgress: toReportProgress(saveResult),
+      reportProgress: toReportProgress(saveResult, timezone, today),
       showDailyReminder: Boolean(saveResult.show_daily_reminder),
     });
   } catch (error) {
