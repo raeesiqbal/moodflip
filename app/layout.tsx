@@ -5,7 +5,6 @@ import SiteLoader from '@/components/SiteLoader';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 import CookieConsent from '@/components/CookieConsent';
 import MobileBottomNav from '@/components/MobileBottomNav';
-import LandscapeEnforcer from '@/components/LandscapeEnforcer';
 import ToastProvider from '@/components/ToastProvider';
 import { AuthProvider } from '@/components/AuthProvider';
 import AnalyticsProvider from '@/components/AnalyticsProvider';
@@ -89,7 +88,6 @@ export default function RootLayout({
           <CookieConsent />
           <Suspense fallback={null}><AnalyticsProvider /></Suspense>
           <MobileBottomNav />
-          <LandscapeEnforcer />
         </AuthProvider>
       </body>
     </html>

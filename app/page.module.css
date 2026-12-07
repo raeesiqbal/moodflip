@@ -820,3 +820,69 @@
     font-size: 15px;
   }
 }
+
+/* Homepage-only spacing. The phone navigation reserves its own footer space. */
+.homePage {
+  min-height: 100svh;
+}
+
+:global(body):has(.homePage) {
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+:global(body):has(.homePage):has(:global([aria-label="Analytics choices"])) .homePage {
+  min-height: auto;
+}
+
+@media (max-width: 639px) and (orientation: portrait) {
+  .homePage {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 1023px) {
+  .homeContainer {
+    padding-bottom: 0;
+  }
+}
+
+/* Consent stays in document flow on the homepage so it cannot cover controls. */
+:global(body):has(.homePage) :global([aria-label="Analytics choices"]) {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: 1280px;
+  margin: 12px;
+  order: -1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  :global(body):has(.homePage) :global([aria-label="Analytics choices"]) {
+    margin: 12px;
+  }
+}
+
+@media (min-width: 700px) {
+  :global(body):has(.homePage) :global([aria-label="Analytics choices"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    padding: 12px 20px;
+  }
+
+  :global(body):has(.homePage) :global([aria-label="Analytics choices"]) > :global(p) {
+    grid-column: 1;
+    margin-top: 4px;
+  }
+
+  :global(body):has(.homePage) :global([aria-label="Analytics choices"]) > :global(div) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    margin-top: 0;
+  }
+}

@@ -46,7 +46,7 @@ export default function HomePage() {
 
 
   return (
-    <div className="min-h-screen bg-[#FEF9F5] text-[#1A143F] flex flex-col">
+    <div className={`${styles.homePage} min-h-screen bg-[#FEF9F5] text-[#1A143F] flex flex-col`}>
       {/* Global Brand Header */}
       <Header />
 

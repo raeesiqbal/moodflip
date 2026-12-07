@@ -2654,3 +2654,70 @@
     height: 52px !important;
   }
 }
+
+/* Keep the action below the sun's central area without absolute positioning.
+   The card grows with its text and the save control stays in normal flow. */
+.rightOutcomeCol {
+  min-width: 0;
+}
+
+.actionFloatingCard {
+  margin-top: 56px !important;
+}
+
+@media (min-width: 700px) {
+  .outcomeTopHeader {
+    margin-top: 0 !important;
+  }
+}
+
+/* The phone step boxes inherited desktop fixed heights. Let their text size
+   the single horizontal steps row, preserving the existing touch targets. */
+@media (max-width: 699px) and (orientation: portrait) {
+  .heroWrapper {
+    padding-bottom: 8px !important;
+    gap: 8px !important;
+  }
+
+  .leftStepsCol .stepBox {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .actionFloatingCard {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .bottomMotivationalBar {
+    gap: 4px !important;
+    padding: 8px 12px !important;
+  }
+
+  .motivationalCenterHeart {
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 699px) and (orientation: portrait) {
+  /* These elements also have later display rules with !important. Keep the
+     existing tab state authoritative when the result is selected. */
+  .leftStepsCol.mobileHiddenOnOutcome,
+  .flipMoodArrowBtn.mobileHiddenOnOutcome {
+    display: none !important;
+  }
+}
+
+.outcomeMoodHeading {
+  width: 100%;
+  max-width: 100%;
+}
+
+.headingLine1,
+.headingLine2 {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
