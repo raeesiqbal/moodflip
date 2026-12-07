@@ -2721,3 +2721,88 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* Unfilled advertising slots should not determine the workspace dimensions. */
+.desktopRightAdSpace:has(.adPlaceholderSkyscraper:empty),
+.bottomBannerAdSpace:has(.adPlaceholderBox:empty),
+.tabletInCardAdSpace:has(.adPlaceholderBox:empty) {
+  display: none !important;
+}
+
+@media (min-width: 700px) {
+  .rightOutcomeCol {
+    min-height: 0 !important;
+  }
+}
+
+@media (max-width: 699px) and (orientation: portrait) {
+  .centerMoodCol {
+    gap: 8px !important;
+    padding: 8px 10px !important;
+  }
+
+  .cloudBtn {
+    min-height: 72px !important;
+  }
+
+  .cloudSvgWrap {
+    height: 44px !important;
+  }
+
+  .cloudSvgWrap img {
+    max-height: 44px !important;
+  }
+
+  .feelingsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .feelingCard {
+    min-height: 60px !important;
+  }
+
+  .flipMoodArrowBtn {
+    margin: 4px auto !important;
+  }
+
+  .rightOutcomeCol {
+    padding: 12px !important;
+    gap: 6px !important;
+  }
+
+  .actionFloatingCard {
+    margin-top: clamp(24px, 5svh, 42px) !important;
+    margin-bottom: 0 !important;
+  }
+
+  .bottomMotivationalBar {
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: 10px !important;
+  }
+
+  .motivationalItem {
+    min-width: 0;
+    gap: 6px !important;
+    align-items: flex-start;
+  }
+
+  .motivationalIconCircle,
+  .motivationalOrbImg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .motivationalCenterHeart {
+    display: none !important;
+  }
+
+  .motivationalText {
+    min-width: 0;
+  }
+
+  .motivationalTitle,
+  .motivationalSub {
+    font-size: 12px !important;
+  }
+}
