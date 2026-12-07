@@ -32,6 +32,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 4px 20px 2px 20px;
+  padding-inline: var(--homepage-workspace-gutter, 20px) !important;
   position: relative;
   background: transparent;
   flex: 1;
@@ -923,7 +924,9 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  /* Extend the painted landscape past the panel edge. The PNG's transparent
+     lower margin otherwise reveals a horizontal strip of panel background. */
+  height: 114%;
   object-fit: cover;
   object-position: center top;
   pointer-events: none;
@@ -2804,5 +2807,32 @@
   .motivationalTitle,
   .motivationalSub {
     font-size: 12px !important;
+  }
+}
+
+/* Render the original mascot without square cropping or a second background.
+   Its fine linework needs more than the old 48-52px responsive thumbnail. */
+.actionZenBadge {
+  width: 80px !important;
+  height: auto !important;
+  aspect-ratio: 1312 / 1199;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.actionZenBadge:hover {
+  transform: none;
+}
+
+.zenMascotImg {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain;
+}
+
+@media (max-width: 991px) {
+  .actionZenBadge {
+    width: 64px !important;
   }
 }

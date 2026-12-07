@@ -4,15 +4,56 @@ test.describe('GA4 consent and safe page tracking', () => {
   test.skip(process.env.NEXT_PUBLIC_GA_TEST_MODE !== 'true' || !process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
     'Run against a local server with NEXT_PUBLIC_GA_TEST_MODE=true and an intercepted GA4 ID.');
 
+  test('requires opt-in for unknown regions, but honors rejection outside the covered region', async ({ page }) => {
+    let required = true;
+    const tags: string[] = [];
+    await page.route('**/api/analytics/region', (route) => route.fulfill({ json: { requiresConsent: required } }));
+    await page.route(/google-analytics\.com|doubleclick\.net/, (route) => route.abort());
+    await page.route(/googletagmanager\.com\/gtag\/js/, (route) => {
+      tags.push(route.request().url());
+      return route.fulfill({ contentType: 'application/javascript', body: '/* intercepted tag */' });
+    });
+    await page.goto('/');
+    await expect(page.getByRole('region', { name: 'Cookie choices' })).toBeVisible();
+    expect(tags).toHaveLength(0);
+    required = false;
+    await page.reload();
+    await expect.poll(() => tags.length).toBe(1);
+    await expect(page.getByRole('region', { name: 'Cookie choices' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Reject', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('moodflip_ga_consent_v1'))).toBe('essential_only');
+    await page.reload();
+    await page.getByRole('link', { name: 'About', exact: true }).first().click();
+    expect(tags).toHaveLength(1);
+  });
+
+  test('withdrawing consent in another tab stops the loaded tag and clears GA cookies', async ({ page, context }) => {
+    await context.route('**/api/analytics/region', (route) => route.fulfill({ json: { requiresConsent: true } }));
+    await context.route(/google-analytics\.com|doubleclick\.net/, (route) => route.abort());
+    await context.route(/googletagmanager\.com\/gtag\/js/, (route) => route.fulfill({
+      contentType: 'application/javascript', body: 'document.cookie = "_ga=fixture; Path=/";',
+    }));
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Accept', exact: true }).click();
+    await expect.poll(async () => (await context.cookies()).some((cookie) => cookie.name === '_ga')).toBe(true);
+    const second = await context.newPage();
+    await second.goto('/');
+    await second.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+    await second.getByRole('button', { name: 'Reject', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => Boolean(document.querySelector('script[src*="/gtag/js"]')))).toBe(false);
+    await expect.poll(async () => (await context.cookies()).some((cookie) => cookie.name === '_ga')).toBe(false);
+  });
+
   test('does not load the tag before consent or after Essential only', async ({ page }) => {
     const tagRequests: string[] = [];
     page.on('request', (request) => {
       if (request.url().includes('/gtag/js')) tagRequests.push(request.url());
     });
     await page.goto('/');
-    await expect(page.getByRole('dialog', { name: 'Analytics choices' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Cookie choices' })).toBeVisible();
     expect(tagRequests).toHaveLength(0);
-    await page.getByRole('button', { name: 'Essential only' }).click();
+    await page.getByRole('button', { name: 'Reject' }).click();
     await page.getByRole('link', { name: 'About' }).first().click();
     await expect(page).toHaveURL(/\/about$/);
     expect(tagRequests).toHaveLength(0);
@@ -30,7 +71,7 @@ test.describe('GA4 consent and safe page tracking', () => {
       await route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* intercepted GA tag */' });
     });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Allow analytics' }).click();
+    await page.getByRole('button', { name: 'Accept' }).click();
     await expect.poll(() => tagRequests.length).toBe(1);
     await page.getByRole('link', { name: 'About' }).first().click();
     await expect(page).toHaveURL(/\/about$/);
@@ -59,7 +100,7 @@ test.describe('GA4 consent and safe page tracking', () => {
     await page.route(/googletagmanager\.com\/gtag\/js/, (route) =>
       route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* intercepted GA tag */' }));
     await page.goto('/about?email=private@example.com&order=secret');
-    await page.getByRole('button', { name: 'Allow analytics' }).click();
+    await page.getByRole('button', { name: 'Accept' }).click();
     const payload = await page.evaluate(() => JSON.stringify(window.dataLayer || []));
     expect(payload).toContain('https://moodflip.coach/about');
     expect(payload).not.toContain('private@example.com');
@@ -71,7 +112,7 @@ test.describe('GA4 consent and safe page tracking', () => {
     await page.route(/googletagmanager\.com\/gtag\/js/, (route) =>
       route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* intercepted GA tag */' }));
     await page.goto('/');
-    await page.getByRole('button', { name: 'Allow analytics' }).click();
+    await page.getByRole('button', { name: 'Accept' }).click();
     await page.getByRole('button', { name: 'LIFT my MOOD' }).click();
     const events = await page.evaluate(() => (window.dataLayer || []).filter((entry) =>
       typeof entry === 'object' && entry !== null && (entry as IArguments)[0] === 'event' && (entry as IArguments)[1] === 'mood_lift'));
@@ -101,7 +142,7 @@ test.describe('GA4 consent and safe page tracking', () => {
       await route.abort();
     });
     await page.goto('/about?email=private@example.com&order=secret');
-    await page.getByRole('button', { name: 'Allow analytics' }).click();
+    await page.getByRole('button', { name: 'Accept' }).click();
     await expect.poll(() => collections.length, { timeout: 15_000,
       message: `Tag requests: ${tagRequests.join('; ')}; responses: ${tagResponses.join('; ')}; failures: ${failedRequests.join('; ')}`,
     }).toBeGreaterThan(0);

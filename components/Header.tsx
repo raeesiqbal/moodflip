@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
 
-export default function Header() {
+export default function Header({ contentClassName = '' }: { contentClassName?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#E4DAD7] bg-[#FDF8F5]/95 backdrop-blur-md" suppressHydrationWarning>
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-12 sm:h-14 flex items-center justify-between gap-4">
+      <div className={`mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-12 sm:h-14 flex items-center justify-between gap-4 ${contentClassName}`}>
         
         {/* LOGO (with TM per Spec §23) */}
         <Link href="/" className="flex items-center gap-2.5 text-decoration-none shrink-0 group">

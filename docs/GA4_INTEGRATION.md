@@ -10,7 +10,13 @@ The site uses one direct Google tag. The old measurement ID and the mentioned GT
 
 ## Consent and data sent
 
-The tag is not loaded until the visitor chooses **Allow analytics**. Existing account-registration consent and the old cookie preference are not reused. Visitors can choose **Essential only** and reopen Analytics choices in the footer. Revoking consent reloads the page after updating the tag's consent state and clearing available GA cookies.
+The browser first requests the uncached `/api/analytics/region` endpoint. The endpoint uses Cloudflare's country metadata or `CF-IPCountry` header. EU/EEA and UK visitors must choose **Accept** before the Google tag loads. Unknown locations and failed lookups also require consent. Elsewhere the tag can load once the region check completes. An existing **Reject** preference blocks analytics in every region, including after reloads or country changes.
+
+The banner says **Cookies**, with **Accept** and **Reject** buttons and a privacy-policy link. Preferences retain the existing `moodflip_ga_consent_v1` storage key. Visitors can reopen **Cookie settings** in the footer. Withdrawing consent disables the loaded tag, clears available GA cookies, and reloads the page in the current tab and other open tabs through storage events. Account-registration consent is separate.
+
+This EU/EEA + UK + unknown-location scope was confirmed by Muhammad Raees on 7 December 2026. The earlier implementation asked worldwide.
+
+If the deployed HTML includes `static.cloudflareinsights.com/beacon.min.js`, Cloudflare is injecting a separate Web Analytics beacon outside this consent gate. In Cloudflare **Web Analytics → moodflip.coach → Manage site**, select **Disable** automatic analytics injection. Recheck a fresh visit for beacon scripts and `/cdn-cgi/rum` requests. Application consent cannot prevent an edge-injected script from executing before hydration.
 
 Manual `page_view` is limited to fixed public pages such as `/`, `/about`, `/privacy`, `/contact`, `/moods`, `/blog`, `/pricing`, `/refund`, `/resources`, `/disclaimer`, and `/terms`. No page views are sent for individual mood guides, blog articles, profile, authentication, checkout or report routes. Page URLs sent by the application contain no query string, and all page titles and referrers supplied by the application are generic. This limits per-article reporting by design. The app sends only event names for `sign_up`, `login`, `mood_lift`, `mood_lift_saved`, and production `begin_checkout`.
 

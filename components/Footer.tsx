@@ -18,7 +18,7 @@ export default function Footer() {
           <span>·</span>
           {analyticsEnabled && <>
             <button type="button" onClick={() => window.dispatchEvent(new Event('moodflip:open-analytics-choices'))}
-              className="hover:underline text-[#7464AC] font-semibold">Analytics choices</button>
+              className="hover:underline text-[#7464AC] font-semibold">Cookie settings</button>
             <span>·</span>
           </>}
           <span>Self-Help Tool · Not therapy or medical advice</span>

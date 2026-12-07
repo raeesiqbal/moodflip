@@ -2,15 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ANALYTICS_CONSENT_EVENT, analyticsConsented, noteNavigation, trackPageView } from '@/lib/analytics';
+import { ANALYTICS_CONSENT_EVENT, synchronizeAnalyticsConsent, resolveAnalyticsRegion, analyticsAvailable, noteNavigation, trackPageView } from '@/lib/analytics';
 
 export default function AnalyticsProvider() {
   const pathname = usePathname();
   const [consented, setConsented] = useState(false);
 
   useEffect(() => {
-    const update = () => setConsented(analyticsConsented());
+    if (!analyticsAvailable()) return;
+    const update = () => setConsented(synchronizeAnalyticsConsent());
     update();
+    void resolveAnalyticsRegion();
     window.addEventListener(ANALYTICS_CONSENT_EVENT, update);
     window.addEventListener('storage', update);
     return () => {
