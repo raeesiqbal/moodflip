@@ -879,13 +879,21 @@
   min-height: 100svh;
 }
 
-:global(body):has(.homePage):has(:global([data-cookie-consent])) .homePage {
-  min-height: auto;
+:global(body):has(.homePage) :global([data-cookie-consent]) {
+  position: fixed;
+  inset: auto 12px max(12px, env(safe-area-inset-bottom, 0px));
+  max-width: 504px;
+  margin: 0 auto;
+  z-index: 39;
 }
 
 @media (max-width: 639px) and (orientation: portrait) {
   .homePage {
     padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  :global(body):has(.homePage) :global([data-cookie-consent]) {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -893,9 +901,4 @@
   .homeContainer {
     padding-bottom: 0;
   }
-}
-
-/* Homepage cookie choices occupy their own row above the design. */
-:global(body):has(.homePage) :global([data-cookie-consent]) {
-  order: -1;
 }
