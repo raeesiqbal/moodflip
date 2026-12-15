@@ -41,7 +41,12 @@ export async function POST(request: Request) {
   if (error) return Response.json({ error: 'Delivery state unavailable' }, { status: 503 });
   // A delivery event can arrive before the send response is persisted.
   // Ask Resend to retry rather than silently discard a valid event.
-  if (!report) return Response.json({ error: 'Message not recorded yet' }, { status: 503 });
+  if (!report) {
+    const { data: archived } = await admin.from('report_email_history')
+      .select('message_id').eq('message_id', emailId).maybeSingle();
+    if (archived) return Response.json({ ok: true });
+    return Response.json({ error: 'Message not recorded yet' }, { status: 503 });
+  }
   const now = new Date().toISOString();
   const updates: Record<string, string | null> = {};
   if (event.type === 'email.delivered' && !['complained', 'bounced'].includes(report.email_status)) {
@@ -57,7 +62,8 @@ export async function POST(request: Request) {
     updates.email_next_attempt_at = new Date(Date.now() + 10 * 60_000).toISOString();
   }
   if (Object.keys(updates).length) {
-    const { error: updateError } = await admin.from('reports').update(updates).eq('id', report.id);
+    const { error: updateError } = await admin.from('reports').update(updates)
+      .eq('id', report.id).eq('email_message_id', emailId);
     if (updateError) return Response.json({ error: 'Unable to update delivery' }, { status: 503 });
   }
   return Response.json({ ok: true });
