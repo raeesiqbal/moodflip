@@ -1299,13 +1299,9 @@ export default function HeroSectionExact({
               </div>
             </div>
 
-            {/* ── TABLET IN-CARD AD SPACE (Auto Ads Slot - hidden when ads disabled) ── */}
+            {/* Tablet and mobile in-card ad space */}
             <div className={styles.tabletInCardAdSpace} aria-label="Advertisement space">
-              {adsEnabled ? (
-                <AdBanner placement="planPageAd" />
-              ) : (
-                <div className={styles.adPlaceholderBox} />
-              )}
+              {adsEnabled && <AdBanner placement="planPageAd" />}
             </div>
 
             {/* ── #20: SAVE my Mood Lift button (P274-P279: Hidden on first load, shown only after clicking LIFT my MOOD) ── */}
@@ -1378,23 +1374,15 @@ export default function HeroSectionExact({
         </div>
 
         {/* ── DESKTOP RIGHT AD SPACE (Skyscraper slot per Spec & Audit) ── */}
-        <aside className={styles.desktopRightAdSpace} aria-label="Advertisement Placeholder">
-          {adsEnabled ? (
-            <AdBanner placement="sidebarAd" />
-          ) : (
-            <div className={styles.adPlaceholderSkyscraper} />
-          )}
+        <aside className={styles.desktopRightAdSpace} aria-label="Advertisement">
+          {adsEnabled && <AdBanner placement="sidebarAd" />}
         </aside>
 
       </div>
 
       {/* ── BOTTOM RESPONSIVE BANNER (Before supportive strip and footer per Spec & Audit) ── */}
-      <div className={styles.bottomBannerAdSpace} aria-label="Advertisement Placeholder">
-        {adsEnabled ? (
-          <AdBanner placement="footerBanner" />
-        ) : (
-          <div className={styles.adPlaceholderBox} />
-        )}
+      <div className={styles.bottomBannerAdSpace} aria-label="Advertisement">
+        {adsEnabled && <AdBanner placement="footerBanner" />}
       </div>
 
       {/* ── MOTIVATIONAL BAR (Exact Sketch Match) ── */}

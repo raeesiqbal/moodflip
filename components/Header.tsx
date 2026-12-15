@@ -59,26 +59,28 @@ export default function Header({ contentClassName = '' }: { contentClassName?: s
           {loading ? (
             <span className="inline-block h-9 w-24 rounded-full border border-[#E4DAD7] bg-[#F4EBF5]/60 animate-pulse" aria-label="Checking sign-in status" />
           ) : user ? (
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <Link
                 href="/profile"
+                onClick={() => setMenuOpen(false)}
                 aria-current={pathname === '/profile' ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 px-4 h-9 rounded-full border text-xs md:text-sm font-bold shadow-2xs transition-all whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-2 sm:px-4 h-9 rounded-full border text-xs md:text-sm font-bold shadow-2xs transition-all whitespace-nowrap ${
                   pathname === '/profile'
                     ? 'border-[#7464AC] bg-[#7464AC] text-white'
-                    : 'border-[#7464AC] bg-[#F4EBF5] text-[#4F438B] hover:bg-[#EAE0F5]'
+                    : 'border-[#D6CEE8] bg-[#FEFAF8] text-[#533B93] hover:border-[#7464AC] hover:bg-[#F4EBF5] sm:border-[#7464AC] sm:bg-[#F4EBF5] sm:text-[#4F438B] sm:hover:bg-[#EAE0F5]'
                 }`}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                   <circle cx="12" cy="7" r="4" />
                 </svg>
-                Profile
+                <span className="sm:hidden">My Profile</span>
+                <span className="hidden sm:inline">Profile</span>
               </Link>
               <button
                 type="button"
                 onClick={() => void handleLogout()}
-                className="inline-flex items-center px-3 h-9 rounded-full text-[#5C527A] text-xs font-bold hover:bg-[#F4EBF5] hover:text-[#4F438B] transition-all whitespace-nowrap"
+                className="hidden sm:inline-flex items-center px-3 h-9 rounded-full text-[#5C527A] text-xs font-bold hover:bg-[#F4EBF5] hover:text-[#4F438B] transition-all whitespace-nowrap"
               >
                 Logout
               </button>
@@ -144,14 +146,9 @@ export default function Header({ contentClassName = '' }: { contentClassName?: s
               </Link>
             ))}
             {user ? (
-              <>
-                <Link href="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 p-3 rounded-xl text-[#4F438B] font-bold text-sm hover:bg-[#F4EBF5] transition">
-                  <span className="w-6 text-center text-lg">👤</span> My Profile
-                </Link>
-                <button type="button" onClick={() => void handleLogout()} className="flex w-full items-center gap-3 p-3 rounded-xl text-[#4F438B] font-bold text-sm hover:bg-[#F4EBF5] transition">
-                  <span className="w-6 text-center text-lg">↪</span> Logout
-                </button>
-              </>
+              <button type="button" onClick={() => void handleLogout()} className="flex w-full items-center gap-3 p-3 rounded-xl text-[#4F438B] font-bold text-sm hover:bg-[#F4EBF5] transition">
+                <span className="w-6 text-center text-lg">↪</span> Logout
+              </button>
             ) : (
               <Link href="/login" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 p-3 rounded-xl text-[#1A143F] font-bold text-sm hover:bg-[#F4EBF5] hover:text-[#7464AC] transition">
                 <span className="w-6 text-center text-lg">🔑</span> Login

@@ -887,16 +887,6 @@
   z-index: 39;
 }
 
-@media (max-width: 639px) and (orientation: portrait) {
-  .homePage {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-  }
-
-  :global(body):has(.homePage) :global([data-cookie-consent]) {
-    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-  }
-}
-
 @media (max-width: 1023px) {
   .homeContainer {
     padding-bottom: 0;

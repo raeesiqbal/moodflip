@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Header from '@/components/Header';
+import LandscapeEnforcer from '@/components/LandscapeEnforcer';
 import Footer from '@/components/Footer';
 import HeroSectionExact from '@/components/HeroSectionExact';
 import styles from './page.module.css';
@@ -47,6 +48,7 @@ export default function HomePage() {
 
   return (
     <div className={`${styles.homePage} min-h-screen bg-[#FEF9F5] text-[#1A143F] flex flex-col`}>
+      <LandscapeEnforcer />
       {/* Global Brand Header */}
       <Header contentClassName={styles.homeHeader} />
 
