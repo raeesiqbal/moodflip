@@ -1306,7 +1306,7 @@ export default function HeroSectionExact({
 
             {/* ── #20: SAVE my Mood Lift button (P274-P279: Hidden on first load, shown only after clicking LIFT my MOOD) ── */}
             {hasFlipped && (
-              <div style={{
+              <div className={styles.saveControls} style={{
                 position: "relative",
                 zIndex: 10,
                 display: "flex",

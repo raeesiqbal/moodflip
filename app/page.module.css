@@ -892,3 +892,27 @@
     padding-bottom: 0;
   }
 }
+
+/* Let the browser reserve the cutout once, outside the page viewport. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .homePage {
+    --homepage-outer-gutter: 0px;
+    --homepage-workspace-gutter: 8px;
+    min-height: 100dvh;
+  }
+  .homePage .homeHeader, .homeContainer, .homePage > footer {
+    padding-inline: var(--homepage-workspace-gutter);
+  }
+  .homePage > header { border-bottom: 0; }
+  .homePage .homeHeader { height: 38px; }
+  .homeHeader img { max-height: 30px; }
+  .homeContainer > section { padding-top: 0; }
+  .homePage > footer { padding-block: 2px; }
+  .homePage > footer > div {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 10px;
+    line-height: 14px;
+  }
+}

@@ -2797,3 +2797,91 @@
     width: 64px !important;
   }
 }
+
+/* Short landscape screens share the desktop layout, with aligned step rows.
+   Allow extra height for enlarged text and account notices. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+  .heroWrapper {
+    padding: 2px 0 !important;
+    gap: 3px !important;
+    line-height: 1.2;
+  }
+  .mainCard {
+    --steps: 78px;
+    --arrow-half: 40px;
+    grid-template-columns: var(--steps) minmax(0, 1.2fr) minmax(0, 1fr);
+    min-height: 0 !important;
+    border-radius: 14px !important;
+  }
+  .leftStepsCol, .centerMoodCol {
+    display: grid;
+    grid-template-rows: 1.1fr 2fr .8fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px !important;
+    padding: 4px !important;
+    align-items: center;
+  }
+  .stepBox {
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+  .stepBadge { font-size: 10px; padding: 2px 6px; }
+  .stepTitle { font-size: 10px; margin-top: 2px; }
+  .leftStepsCol .stepperConnector {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+  .leftStepsCol .stepperLine { display: block; height: clamp(3px, 2dvh, 10px); }
+  .leftStepsCol .stepperArrow { height: 10px; }
+  .dividerHeartTop, .dividerHeartBottom,
+  .sunTopHeart, .outcomeUnderlineHeart, .actionHeartDivider,
+  .actionCardBotanical, .motivationalCenterHeart { display: none; }
+  .cloudRow { padding: 0; gap: 1px; }
+  .cloudBtn { min-width: 0; min-height: 0 !important; padding: 0; }
+  .cloudSvgWrap { height: clamp(30px, 10dvh, 50px) !important; }
+  .cloudSvgWrap img, .cloudSvgWrap svg { max-height: 100% !important; max-width: 100% !important; }
+  .cloudName { font-size: clamp(9px, 1.15vw, 11px) !important; letter-spacing: 0; }
+  .feelingsGrid, .chipsBoxContainer {
+    width: calc(100% - var(--arrow-half)) !important;
+    max-width: none !important;
+    align-self: center !important;
+    gap: 3px !important;
+  }
+  .feelingCard { padding: 1px !important; min-height: 0 !important; gap: 0; border-radius: 9px; }
+  .feelingIconWrap { width: clamp(28px, 9dvh, 40px); }
+  .feelingName { font-size: 10px !important; }
+  .chipsBoxContainer { padding: 2px !important; }
+  .chipPill { padding: 4px; font-size: 11px !important; min-height: 26px; }
+  .flipMoodArrowBtn {
+    left: calc(var(--steps) + (100% - var(--steps)) * 6 / 11);
+    top: 50%;
+    transform: translate(-50%, -50%) !important;
+  }
+  .flipMoodArrowImg { width: calc(2 * var(--arrow-half)) !important; height: auto !important; }
+  .rightOutcomeCol {
+    min-height: 0 !important;
+    padding: 4px 6px 4px calc(var(--arrow-half) + 4px) !important;
+    justify-content: center;
+    gap: 4px;
+  }
+  .outcomeTopHeader { margin: 0 !important; gap: 0; }
+  .outcomeSubtitle, .actionCardTitle { font-size: 12px !important; }
+  .outcomeMoodHeading { font-size: clamp(18px, 5.4dvh, 26px) !important; margin: 0; }
+  .headingLeafImg { width: 14px; height: 16px; }
+  .actionFloatingCard { width: 100%; margin: 0 !important; padding: 5px !important; }
+  .actionCardInner { gap: 4px; }
+  .actionZenBadge { width: 36px !important; }
+  .actionCardDesc { font-size: 11px !important; line-height: 1.25; margin: 0; }
+  .saveControls { margin-top: 0 !important; gap: 2px !important; }
+  .saveControls button { padding: 5px 12px !important; font-size: 12px !important; }
+  .tabletInCardAdSpace, .bottomBannerAdSpace { margin: 0 auto; }
+  .tabletInCardAdSpace:empty, .bottomBannerAdSpace:empty { min-height: 14px; }
+  .bottomMotivationalBar { max-width: none; padding: 2px 8px !important; margin: 0 auto; gap: 6px !important; }
+  .motivationalItem { gap: 4px; }
+  .motivationalIconCircle, .motivationalOrbImg { width: 22px !important; height: 22px !important; }
+  .motivationalTitle, .motivationalSub { font-size: 10px !important; line-height: 1.1; }
+}
