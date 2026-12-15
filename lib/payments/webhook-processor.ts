@@ -1,4 +1,5 @@
 import { getSupabaseAdmin } from '@/lib/supabase';
+import { deliverPurchasedReport } from '@/lib/emails/report-delivery';
 import { getAirwallexConfig, retrievePaymentIntent, validatePaymentIntent } from './airwallex';
 import { isReportCurrency } from './pricing';
 
@@ -10,6 +11,7 @@ export async function processWebhookEvent(eventId: string): Promise<boolean> {
   if (claimError) throw claimError;
   if (!claimed) return false;
 
+  let paidReportId: string | undefined;
   try {
     const { data: event, error: eventError } = await admin.from('payment_webhook_events')
       .select('event_id,event_type,airwallex_payment_intent_id,attempts').eq('event_id', eventId).single();
@@ -41,7 +43,9 @@ export async function processWebhookEvent(eventId: string): Promise<boolean> {
       p_paid_at: intent.status === 'SUCCEEDED' && intent.updated_at ? intent.updated_at : null,
     });
     if (finishError) throw finishError;
-    return true;
+    if (intent.status === 'SUCCEEDED' && purchase.report_id) {
+      paidReportId = purchase.report_id;
+    }
   } catch (error) {
     const { data: record } = await admin.from('payment_webhook_events').select('attempts').eq('event_id', eventId).single();
     const attempts = Number(record?.attempts) || 1;
@@ -52,4 +56,15 @@ export async function processWebhookEvent(eventId: string): Promise<boolean> {
     }).eq('event_id', eventId);
     throw error;
   }
+
+  // Payment is committed. Race the scheduler through the same atomic email
+  // claim, without ever marking a verified payment failed on a mail error.
+  if (paidReportId) {
+    try {
+      await deliverPurchasedReport(paidReportId);
+    } catch {
+      console.warn('[payments] Report email deferred to the scheduled delivery worker');
+    }
+  }
+  return true;
 }
