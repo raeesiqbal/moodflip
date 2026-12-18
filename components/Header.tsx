@@ -1,5 +1,6 @@
 'use client';
 
+import logo from "@/data/home-logo.json";
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -24,7 +25,7 @@ export default function Header({ contentClassName = '' }: { contentClassName?: s
         {/* LOGO (with TM per Spec §23) */}
         <Link href="/" className="flex items-center gap-2.5 text-decoration-none shrink-0 group">
           <img
-            src="/moodflip-logo.png"
+            {...logo}
             alt="MoodFlip"
             className="h-8 sm:h-9 md:h-10 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-102"
           />

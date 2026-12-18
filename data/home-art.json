@@ -1,0 +1,236 @@
+{
+  "flip-my-mood-arrow": {
+    "src": "/home-art/flip-my-mood-arrow.36cef8514cffc38a.webp",
+    "width": 360,
+    "height": 187,
+    "srcSet": "/home-art/flip-my-mood-arrow.b39f87f8d7879485.webp 1x, /home-art/flip-my-mood-arrow.36cef8514cffc38a.webp 2x"
+  },
+  "sunrise-artwork": {
+    "src": "/home-art/sunrise-artwork.28b92cd1f0987ebe.webp",
+    "width": 1024,
+    "height": 682,
+    "srcSet": "/home-art/sunrise-artwork.40634003595353a9.webp 1x, /home-art/sunrise-artwork.28b92cd1f0987ebe.webp 2x"
+  },
+  "action-botanical-branch": {
+    "src": "/home-art/action-botanical-branch.2b7d1fcda5c96cdb.webp",
+    "width": 192,
+    "height": 206,
+    "srcSet": "/home-art/action-botanical-branch.ae13088be054b2b7.webp 1x, /home-art/action-botanical-branch.2b7d1fcda5c96cdb.webp 2x"
+  },
+  "zen-mascot-orb": {
+    "src": "/home-art/zen-mascot-orb.a34e00be0e6f0199.webp",
+    "width": 240,
+    "height": 219,
+    "srcSet": "/home-art/zen-mascot-orb.2dd635dea0cc4153.webp 1x, /home-art/zen-mascot-orb.a34e00be0e6f0199.webp 2x"
+  },
+  "motivational-hands-heart": {
+    "src": "/home-art/motivational-hands-heart.f4f41bcf41986d25.webp",
+    "width": 128,
+    "height": 119,
+    "srcSet": "/home-art/motivational-hands-heart.5e15117cfa65548b.webp 1x, /home-art/motivational-hands-heart.f4f41bcf41986d25.webp 2x"
+  },
+  "motivational-leaves-orb": {
+    "src": "/home-art/motivational-leaves-orb.7d097b1a758f132e.webp",
+    "width": 128,
+    "height": 122,
+    "srcSet": "/home-art/motivational-leaves-orb.24392994254fe8c5.webp 1x, /home-art/motivational-leaves-orb.7d097b1a758f132e.webp 2x"
+  },
+  "moods/clouds/purple/cloud-sad": {
+    "src": "/home-art/cloud-sad.702c40e194fc2ed6.webp",
+    "width": 240,
+    "height": 177,
+    "srcSet": "/home-art/cloud-sad.3c858a51e7c01804.webp 1x, /home-art/cloud-sad.702c40e194fc2ed6.webp 2x"
+  },
+  "moods/clouds/purple/cloud-fearful": {
+    "src": "/home-art/cloud-fearful.be0516957700ef30.webp",
+    "width": 240,
+    "height": 152,
+    "srcSet": "/home-art/cloud-fearful.5f718d27a325be61.webp 1x, /home-art/cloud-fearful.be0516957700ef30.webp 2x"
+  },
+  "moods/clouds/purple/cloud-angry": {
+    "src": "/home-art/cloud-angry.1268e3561e98b249.webp",
+    "width": 240,
+    "height": 164,
+    "srcSet": "/home-art/cloud-angry.27bbe08933b34887.webp 1x, /home-art/cloud-angry.1268e3561e98b249.webp 2x"
+  },
+  "moods/clouds/purple/cloud-disgusted": {
+    "src": "/home-art/cloud-disgusted.b088e373ef6d01bc.webp",
+    "width": 240,
+    "height": 171,
+    "srcSet": "/home-art/cloud-disgusted.49f02a0ab36b96e1.webp 1x, /home-art/cloud-disgusted.b088e373ef6d01bc.webp 2x"
+  },
+  "moods/clouds/purple/cloud-bad": {
+    "src": "/home-art/cloud-bad.2b9eec00a39773eb.webp",
+    "width": 240,
+    "height": 136,
+    "srcSet": "/home-art/cloud-bad.ad505ac1adf87005.webp 1x, /home-art/cloud-bad.2b9eec00a39773eb.webp 2x"
+  },
+  "moods/pairs/Angry_Aggressive": {
+    "src": "/home-art/Angry_Aggressive.5c3c061d4f0e28aa.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Aggressive.bfa0a6d0df1c4568.webp 1x, /home-art/Angry_Aggressive.5c3c061d4f0e28aa.webp 2x"
+  },
+  "moods/pairs/Angry_Bitter": {
+    "src": "/home-art/Angry_Bitter.873be6b66bf98e17.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Bitter.48ec995a49243b09.webp 1x, /home-art/Angry_Bitter.873be6b66bf98e17.webp 2x"
+  },
+  "moods/pairs/Angry_Critical": {
+    "src": "/home-art/Angry_Critical.1a726cc77ad82ce4.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Critical.ffa8620ee9062eca.webp 1x, /home-art/Angry_Critical.1a726cc77ad82ce4.webp 2x"
+  },
+  "moods/pairs/Angry_Distant": {
+    "src": "/home-art/Angry_Distant.09064599977807a2.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Distant.e8fa27e93b6a3962.webp 1x, /home-art/Angry_Distant.09064599977807a2.webp 2x"
+  },
+  "moods/pairs/Angry_Frustrated": {
+    "src": "/home-art/Angry_Frustrated.3f003533db6ef2b3.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Frustrated.0a4bf07bf3e0d5e9.webp 1x, /home-art/Angry_Frustrated.3f003533db6ef2b3.webp 2x"
+  },
+  "moods/pairs/Angry_Humiliated": {
+    "src": "/home-art/Angry_Humiliated.0389655fd1209442.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Humiliated.5584ff42b2544cd0.webp 1x, /home-art/Angry_Humiliated.0389655fd1209442.webp 2x"
+  },
+  "moods/pairs/Angry_Let_down": {
+    "src": "/home-art/Angry_Let_down.f3af1e23d5664ef5.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Let_down.187cfb030f796f63.webp 1x, /home-art/Angry_Let_down.f3af1e23d5664ef5.webp 2x"
+  },
+  "moods/pairs/Angry_Mad": {
+    "src": "/home-art/Angry_Mad.0f3286db9e5ddd8e.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Angry_Mad.3df15894a95f177f.webp 1x, /home-art/Angry_Mad.0f3286db9e5ddd8e.webp 2x"
+  },
+  "moods/pairs/Bad_Bored": {
+    "src": "/home-art/Bad_Bored.8727856a4fcd8c9d.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Bad_Bored.632408eacad271b9.webp 1x, /home-art/Bad_Bored.8727856a4fcd8c9d.webp 2x"
+  },
+  "moods/pairs/Bad_Busy": {
+    "src": "/home-art/Bad_Busy.6d590cf28ed1a1cd.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Bad_Busy.c9e3fa2ac8d21de4.webp 1x, /home-art/Bad_Busy.6d590cf28ed1a1cd.webp 2x"
+  },
+  "moods/pairs/Bad_Stressed": {
+    "src": "/home-art/Bad_Stressed.751f7aa011292042.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Bad_Stressed.8f35917fb1281a51.webp 1x, /home-art/Bad_Stressed.751f7aa011292042.webp 2x"
+  },
+  "moods/pairs/Bad_Tired": {
+    "src": "/home-art/Bad_Tired.08f5af165d13c6dc.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Bad_Tired.f631245ac7240d9b.webp 1x, /home-art/Bad_Tired.08f5af165d13c6dc.webp 2x"
+  },
+  "moods/pairs/Disgusted_Awful": {
+    "src": "/home-art/Disgusted_Awful.6e71f27a69658a5d.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Disgusted_Awful.3b7b5e0076db662b.webp 1x, /home-art/Disgusted_Awful.6e71f27a69658a5d.webp 2x"
+  },
+  "moods/pairs/Disgusted_Disapproving": {
+    "src": "/home-art/Disgusted_Disapproving.a13d52e1e7edb840.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Disgusted_Disapproving.09909dd314db8979.webp 1x, /home-art/Disgusted_Disapproving.a13d52e1e7edb840.webp 2x"
+  },
+  "moods/pairs/Disgusted_Repelled": {
+    "src": "/home-art/Disgusted_Repelled.fa35d7cca1a90fad.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Disgusted_Repelled.c1429d73a0082a33.webp 1x, /home-art/Disgusted_Repelled.fa35d7cca1a90fad.webp 2x"
+  },
+  "moods/pairs/Disgusted_Uncomfortable": {
+    "src": "/home-art/Disgusted_Uncomfortable.29bda71dbe59ef68.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Disgusted_Uncomfortable.867ec702075d5488.webp 1x, /home-art/Disgusted_Uncomfortable.29bda71dbe59ef68.webp 2x"
+  },
+  "moods/pairs/Fearful_Anxious": {
+    "src": "/home-art/Fearful_Anxious.55a26ce62bbfd47b.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Fearful_Anxious.516253ea1c15c1b3.webp 1x, /home-art/Fearful_Anxious.55a26ce62bbfd47b.webp 2x"
+  },
+  "moods/pairs/Fearful_Insecure": {
+    "src": "/home-art/Fearful_Insecure.613a45c39d3f1399.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Fearful_Insecure.954458cde8884551.webp 1x, /home-art/Fearful_Insecure.613a45c39d3f1399.webp 2x"
+  },
+  "moods/pairs/Fearful_Rejected": {
+    "src": "/home-art/Fearful_Rejected.62f6422042d82f27.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Fearful_Rejected.a9c9bb3eae4a4b95.webp 1x, /home-art/Fearful_Rejected.62f6422042d82f27.webp 2x"
+  },
+  "moods/pairs/Fearful_Scared": {
+    "src": "/home-art/Fearful_Scared.26eb70e8a16eba66.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Fearful_Scared.c05eb78f6f1222c6.webp 1x, /home-art/Fearful_Scared.26eb70e8a16eba66.webp 2x"
+  },
+  "moods/pairs/Fearful_Threatened": {
+    "src": "/home-art/Fearful_Threatened.8c952f1650b10760.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Fearful_Threatened.2244a13c0178121c.webp 1x, /home-art/Fearful_Threatened.8c952f1650b10760.webp 2x"
+  },
+  "moods/pairs/Fearful_Weak": {
+    "src": "/home-art/Fearful_Weak.9241d1b4c042623a.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Fearful_Weak.4d6dd58fb5d734ac.webp 1x, /home-art/Fearful_Weak.9241d1b4c042623a.webp 2x"
+  },
+  "moods/pairs/Sad_Depressed": {
+    "src": "/home-art/Sad_Depressed.c162ef5c85bfd9f6.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Sad_Depressed.8ecc021cc4337ca9.webp 1x, /home-art/Sad_Depressed.c162ef5c85bfd9f6.webp 2x"
+  },
+  "moods/pairs/Sad_Despair": {
+    "src": "/home-art/Sad_Despair.7000aee5d0137455.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Sad_Despair.510938501d6983c5.webp 1x, /home-art/Sad_Despair.7000aee5d0137455.webp 2x"
+  },
+  "moods/pairs/Sad_Guilty": {
+    "src": "/home-art/Sad_Guilty.f62b09e88dcb6957.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Sad_Guilty.fcf2005f492161b0.webp 1x, /home-art/Sad_Guilty.f62b09e88dcb6957.webp 2x"
+  },
+  "moods/pairs/Sad_Hurt": {
+    "src": "/home-art/Sad_Hurt.2f08c257ef6dd26b.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Sad_Hurt.dcd01285888d586b.webp 1x, /home-art/Sad_Hurt.2f08c257ef6dd26b.webp 2x"
+  },
+  "moods/pairs/Sad_Lonely": {
+    "src": "/home-art/Sad_Lonely.9329acc3afcbb639.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Sad_Lonely.c7383ba772ac67f0.webp 1x, /home-art/Sad_Lonely.9329acc3afcbb639.webp 2x"
+  },
+  "moods/pairs/Sad_Vulnerable": {
+    "src": "/home-art/Sad_Vulnerable.2460bd116900278b.webp",
+    "width": 128,
+    "height": 128,
+    "srcSet": "/home-art/Sad_Vulnerable.fdaf15b3f0facf53.webp 1x, /home-art/Sad_Vulnerable.2460bd116900278b.webp 2x"
+  }
+}

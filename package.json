@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "images:home": "node scripts/home-art.mjs",
     "dev": "next dev -H 0.0.0.0 -p 3005",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3005",
@@ -29,6 +30,7 @@
     "vinext": "^1.4.6"
   },
   "devDependencies": {
+    "sharp": "0.35.5",
     "@cloudflare/vite-plugin": "^2.0.0-rc.3",
     "@playwright/test": "^1.65.1",
     "@types/node": "^20.11.0",

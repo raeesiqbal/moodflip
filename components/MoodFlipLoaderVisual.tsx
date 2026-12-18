@@ -1,3 +1,4 @@
+import logo from "@/data/home-logo.json";
 export default function MoodFlipLoaderVisual() {
   return <div className="flex flex-col items-center justify-center">
     <div className="relative mb-6 flex items-center justify-center">
@@ -10,7 +11,7 @@ export default function MoodFlipLoaderVisual() {
       </div>
     </div>
     <div className="space-y-2.5 text-center">
-      <img src="/moodflip-logo.png" alt="MoodFlip" className="mx-auto h-8 w-auto object-contain mix-blend-multiply drop-shadow-xs sm:h-9" />
+      <img {...logo} alt="MoodFlip" className="mx-auto h-8 w-auto object-contain mix-blend-multiply drop-shadow-xs sm:h-9" />
       <p className="flex items-center justify-center gap-2 text-xs font-semibold tracking-tight text-[#5C527A] sm:text-sm">
         <span>Preparing your mindset shift</span>
         <span className="inline-flex items-center gap-1.5" aria-hidden="true">

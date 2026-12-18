@@ -1,7 +1,6 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
-import SiteLoader from '@/components/SiteLoader';
 import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 import CookieConsent from '@/components/CookieConsent';
 import ToastProvider from '@/components/ToastProvider';
@@ -79,9 +78,6 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <AuthProvider>
           <ToastProvider />
-          <Suspense fallback={null}>
-            <SiteLoader />
-          </Suspense>
           {children}
           <PWAInstallPrompt />
           <CookieConsent />

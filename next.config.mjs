@@ -4,7 +4,7 @@ const nextConfig = {
   reactStrictMode: true,
   headers: async () => [
     {
-      source: '/:path*',
+      source: '/:path((?!home-art/).*)',
       headers: [
         {
           key: 'Cache-Control',
@@ -18,6 +18,15 @@ const nextConfig = {
           key: 'Expires',
           value: '0',
         },
+      ],
+    },
+    {
+      source: '/home-art/:path*',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    },
+    {
+      source: '/:path*',
+      headers: [
         {
           key: 'X-Content-Type-Options',
           value: 'nosniff',

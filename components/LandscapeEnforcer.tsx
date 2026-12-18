@@ -1,5 +1,6 @@
 'use client';
 
+import logo from "@/data/home-logo.json";
 import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import styles from './LandscapeEnforcer.module.css';
@@ -62,7 +63,7 @@ export default function LandscapeEnforcer() {
       <div className={styles.contentCard}>
         {/* Brand Logo */}
         <img
-          src="/moodflip-logo.png"
+          {...logo}
           alt="MoodFlip"
           className={styles.brandLogo}
         />
