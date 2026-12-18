@@ -607,7 +607,7 @@ export default function HeroSectionExact({
               </div>
 
               {/* Step 2: Aligned with Feeling Cards */}
-              <div className={`${styles.stepBox} ${styles.stepBox2} ${activeMoodConfig.feelings.length <= 4 ? styles.stepBox2SingleRow : ""}`}>
+              <div className={`${styles.stepBox} ${styles.stepBox2}`}>
                 <div className={styles.stepBadge}>Step 2</div>
                 <div className={styles.stepTitle}>
                   Which feeling fits best?
@@ -730,6 +730,13 @@ export default function HeroSectionExact({
               {...art["flip-my-mood-arrow"]}
               alt="LIFT my MOOD"
               className={styles.flipMoodArrowImg}
+            />
+            {/* Reuse the cached artwork for the enlarged script lettering. */}
+            <img
+              {...art["flip-my-mood-arrow"]}
+              alt=""
+              aria-hidden="true"
+              className={styles.arrowMy}
             />
           </button>
 

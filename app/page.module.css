@@ -894,7 +894,7 @@
 }
 
 /* Let the browser reserve the cutout once, outside the page viewport. */
-@media (orientation: landscape) and (max-height: 520px) and (max-width: 1023px) {
+@media (orientation: landscape) and (max-height: 520px), (768px <= width < 1024px) and (max-height: 590px) {
   .homePage {
     --homepage-outer-gutter: 0px;
     --homepage-workspace-gutter: 8px;
@@ -903,7 +903,7 @@
   .homePage .homeHeader, .homeContainer, .homePage > footer {
     padding-inline: var(--homepage-workspace-gutter);
   }
-  .homePage > header { border-bottom: 0; }
+  .firstScreen > header { border-bottom: 0; }
   .homePage .homeHeader { height: 38px; }
   .homeHeader img { max-height: 30px; }
   .homeContainer > section { padding-top: 0; }
@@ -914,5 +914,24 @@
     justify-content: space-between;
     font-size: 10px;
     line-height: 14px;
+  }
+}
+
+.firstScreen { display: contents; }
+
+/* The footer follows the viewport and never consumes the tool's space. */
+@media (min-width: 768px) {
+  .firstScreen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .firstScreen > header { flex-shrink: 0; }
+  .homeContainer { flex: 1 0 auto; }
+  .homeContainer > section {
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
   }
 }

@@ -49,24 +49,26 @@ export default function HomePage() {
   return (
     <div className={`${styles.homePage} min-h-screen bg-[#FEF9F5] text-[#1A143F] flex flex-col`}>
       <LandscapeEnforcer />
-      {/* Global Brand Header */}
-      <Header contentClassName={styles.homeHeader} />
+      <div className={styles.firstScreen}>
+        {/* Global Brand Header */}
+        <Header contentClassName={styles.homeHeader} />
 
-      {/* Main Home Sections */}
-      <main className={`${styles.homeContainer} flex-1`}>
-        
-        {/* Exact Reference-Matched Hero Section */}
-        <section id="home" className="w-full pt-1 sm:pt-2">
-          <HeroSectionExact
-            onFlipTriggered={(mood, feeling) => {
-              fetchAiFlip(mood, feeling);
-            }}
-            aiData={aiData}
-            aiLoading={aiLoading}
-          />
-        </section>
+        {/* Main Home Sections */}
+        <main className={`${styles.homeContainer} flex-1`}>
 
-      </main>
+          {/* Exact Reference-Matched Hero Section */}
+          <section id="home" className="w-full pt-1 sm:pt-2">
+            <HeroSectionExact
+              onFlipTriggered={(mood, feeling) => {
+                fetchAiFlip(mood, feeling);
+              }}
+              aiData={aiData}
+              aiLoading={aiLoading}
+            />
+          </section>
+
+        </main>
+      </div>
 
       <Footer />
     </div>
